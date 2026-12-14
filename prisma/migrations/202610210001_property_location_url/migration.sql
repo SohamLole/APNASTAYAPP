@@ -1,0 +1,2 @@
+ALTER TABLE "Property"
+ADD COLUMN "locationUrl" VARCHAR(2048);

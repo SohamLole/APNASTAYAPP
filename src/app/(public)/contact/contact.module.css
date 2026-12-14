@@ -1,0 +1,552 @@
+.page {
+  --contact-ink: #20242b;
+  --contact-muted: #5d6773;
+  --contact-rust: #aa4528;
+  overflow: hidden;
+  color: var(--contact-ink);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 82% 24%, rgb(109 178 211 / 22%), transparent 25%),
+    radial-gradient(circle at 13% 18%, rgb(255 180 100 / 23%), transparent 27%),
+    linear-gradient(118deg, #fff4ea, #fafaf8 48%, #eaf4f9);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  min-height: 640px;
+  padding-block: clamp(4rem, 8vw, 7rem) 2rem;
+}
+
+.eyebrow,
+.sectionIndex {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #4c5863;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.eyebrow > span,
+.sectionIndex > span {
+  color: var(--contact-rust);
+}
+
+.hero h1 {
+  margin-top: 1.5rem;
+  font: 760 clamp(3.3rem, 6vw, 5.8rem) / 0.98 var(--font-ui);
+  letter-spacing: -0.07em;
+}
+
+.hero h1 em {
+  color: var(--contact-rust);
+  font-family: var(--font-editorial);
+  font-weight: 450;
+}
+
+.heroCopy > p:last-child {
+  max-width: 35rem;
+  margin-top: 1.75rem;
+  color: var(--contact-muted);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.signalGraphic {
+  position: relative;
+  min-height: 460px;
+}
+
+.signalOrbit {
+  position: absolute;
+  inset: 6% 3% 5% 5%;
+  border: 1px solid rgb(78 125 151 / 24%);
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+
+.signalOrbit::before,
+.signalOrbit::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #f47a3e;
+}
+
+.signalOrbit::before {
+  top: 7%;
+  left: 20%;
+}
+
+.signalOrbit::after {
+  right: 12%;
+  bottom: 10%;
+  background: #79aec6;
+}
+
+.signalLineOne,
+.signalLineTwo,
+.signalLineThree {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  height: 1px;
+  background: linear-gradient(90deg, #f2864d, #b9cbd5);
+  transform-origin: left;
+}
+
+.signalLineOne {
+  transform: rotate(-145deg);
+}
+
+.signalLineTwo {
+  transform: rotate(-5deg);
+}
+
+.signalLineThree {
+  transform: rotate(125deg);
+}
+
+.signalHub {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(42%, 18rem);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #607381;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #263440, #192a34);
+  color: #f8fafc;
+  box-shadow: 12px 22px 36px rgb(36 56 68 / 24%);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.signalHub > span {
+  width: 45px;
+  height: 57px;
+  margin-bottom: 1rem;
+  border: 8px solid #edf4f7;
+  border-bottom-width: 5px;
+  border-radius: 26px 26px 4px 4px;
+  background: linear-gradient(150deg, #ffb04c, #f16236);
+}
+
+.signalHub small {
+  color: #adc2cf;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.signalHub strong {
+  margin-top: 0.35rem;
+  font-size: 1.15rem;
+}
+
+.signalCard {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  width: min(36%, 14rem);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 4px 10px 24px rgb(37 57 70 / 14%);
+}
+
+.signalCard span {
+  color: var(--contact-rust);
+  font-size: 0.6875rem;
+  font-weight: 750;
+}
+
+.signalCard strong {
+  font-size: 0.9375rem;
+}
+
+.signalSearch {
+  top: 8%;
+  left: 3%;
+  transform: rotate(-5deg);
+}
+
+.signalStay {
+  top: 18%;
+  right: 0;
+  transform: rotate(4deg);
+}
+
+.signalPartner {
+  right: 9%;
+  bottom: 4%;
+  transform: rotate(-4deg);
+}
+
+.heroNote {
+  grid-column: 1 / -1;
+  color: #67727d;
+  font-size: 0.8125rem;
+}
+
+.routesSection {
+  padding-block: clamp(5rem, 8vw, 8rem);
+}
+
+.sectionHeading {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 0.8fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.sectionHeading h2,
+.guidanceGrid h2 {
+  font: 750 clamp(2.4rem, 4.3vw, 4.2rem) / 1.05 var(--font-ui);
+  letter-spacing: -0.06em;
+}
+
+.sectionHeading > p:last-child {
+  color: var(--contact-muted);
+  line-height: 1.7;
+}
+
+.routeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.routeCard {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 330px;
+  padding: 1.75rem;
+  overflow: hidden;
+  border: 1px solid #dce3e7;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #f5f8fa);
+  box-shadow: var(--depth-1);
+  text-decoration: none;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.routeCard::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -4rem;
+  bottom: -5rem;
+  width: 11rem;
+  height: 14rem;
+  border: 1.4rem solid rgb(241 98 54 / 11%);
+  border-bottom: 0;
+  border-radius: 7rem 7rem 0 0;
+  transform: rotate(18deg);
+  transition: transform 300ms ease;
+}
+
+.routeCard[data-tone="sky"]::after {
+  border-color: rgb(67 143 180 / 12%);
+}
+
+.routeCard[data-tone="graphite"] {
+  border-color: #344550;
+  background: linear-gradient(145deg, #202832, #1a303c);
+  color: #f8fafc;
+}
+
+.routeCard[data-tone="graphite"]::after {
+  border-color: rgb(255 173 112 / 15%);
+}
+
+.routeNumber {
+  color: var(--contact-rust);
+  font: 750 3.4rem/1 var(--font-ui);
+  letter-spacing: -0.06em;
+}
+
+.routeCard[data-tone="graphite"] .routeNumber {
+  color: #ffad73;
+}
+
+.routeCard > p {
+  margin-top: 2rem;
+  color: #66717c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.routeCard[data-tone="graphite"] > p,
+.routeCard[data-tone="graphite"] .routeDescription {
+  color: #bdcbd4;
+}
+
+.routeCard h3 {
+  margin-top: 0.7rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.035em;
+}
+
+.routeDescription {
+  display: block;
+  margin-top: 0.85rem;
+  color: var(--contact-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.routeCard > strong {
+  position: absolute;
+  right: 1.75rem;
+  bottom: 1.65rem;
+  left: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.guidanceSection {
+  color: #f8fafc;
+  background: linear-gradient(118deg, #191d23, #232d36 58%, #18313f);
+}
+
+.guidanceGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 7vw, 6rem);
+}
+
+.guidanceGrid .sectionIndex {
+  color: #c4d1d9;
+}
+
+.guidanceGrid .sectionIndex > span {
+  color: #ffae74;
+}
+
+.guidanceGrid h2 {
+  margin-top: 1.25rem;
+}
+
+.guidanceCopy > p {
+  color: #c3ced6;
+  line-height: 1.8;
+}
+
+.guidanceActions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.guidanceActions a {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border: 1px solid #43535e;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+  text-decoration: none;
+}
+
+.guidanceActions a:hover {
+  border-color: #f1925d;
+  background: rgb(255 255 255 / 7%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .routeCard:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--depth-3);
+  }
+
+  .routeCard:hover::after {
+    transform: rotate(12deg) translateY(-8px);
+  }
+
+  .signalSearch {
+    animation: signal-float-a 5.4s ease-in-out infinite;
+  }
+
+  .signalStay {
+    animation: signal-float-b 5.8s ease-in-out infinite;
+  }
+
+  .signalPartner {
+    animation: signal-float-a 6.1s ease-in-out infinite reverse;
+  }
+
+  .signalHub {
+    animation: signal-breathe 5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sectionHeading,
+    .routeGrid,
+    .guidanceGrid > * {
+      animation: contact-reveal 1ms both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 28%;
+    }
+  }
+}
+
+@keyframes signal-float-a {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 7px -8px;
+  }
+}
+
+@keyframes signal-float-b {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -7px 8px;
+  }
+}
+
+@keyframes signal-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.025);
+  }
+}
+
+@keyframes contact-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy {
+    max-width: 45rem;
+  }
+
+  .signalGraphic {
+    width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+
+  .heroNote {
+    grid-column: 1;
+  }
+
+  .sectionHeading {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .sectionHeading > p:last-child {
+    grid-column: 2;
+  }
+
+  .routeGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .routeCard:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .heroGrid {
+    min-height: 0;
+    padding-block: 3.5rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+  }
+
+  .signalGraphic {
+    min-height: 360px;
+  }
+
+  .signalCard {
+    width: 42%;
+    padding: 0.75rem;
+  }
+
+  .signalCard strong {
+    font-size: 0.8125rem;
+  }
+
+  .signalHub {
+    width: 48%;
+  }
+
+  .routesSection {
+    padding-block: 4.5rem;
+  }
+
+  .sectionHeading,
+  .routeGrid,
+  .guidanceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHeading > p:last-child,
+  .routeCard:last-child {
+    grid-column: 1;
+  }
+
+  .routeCard {
+    min-height: 300px;
+  }
+
+  .guidanceGrid {
+    gap: 2rem;
+  }
+}

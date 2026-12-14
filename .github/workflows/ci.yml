@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APNASTAY_DEV_LOGIN_ENABLED: "false"
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/apnastay_ci
+      AUTH_SECRET: ci-only-not-a-production-secret-00000000000000000000000000000000
+      APP_URL: https://ci.example.invalid
+      APP_TIMEZONE: Asia/Kolkata
+      EMAIL_PROVIDER: smtp
+      EMAIL_FROM: ci@example.invalid
+      SMTP_HOST: smtp.example.invalid
+      SMTP_PORT: "587"
+      SMTP_USER: ci
+      SMTP_PASSWORD: ci-only-placeholder
+      TRUSTED_PROXY_IP_HEADER: x-forwarded-for
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=moderate
+      - run: npm run db:validate
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

@@ -1,0 +1,105 @@
+.portal-admin textarea {
+  font: inherit;
+  min-height: 120px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #bbc2c7;
+  border-radius: 5px;
+  resize: vertical;
+}
+.operation-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+}
+.operation-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+.operation-timeline li {
+  padding: 16px 0;
+  border-top: 1px solid var(--admin-line);
+}
+.operation-timeline li > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.operation-timeline small {
+  color: var(--admin-muted);
+}
+.operation-privacy {
+  border-left: 3px solid var(--admin-blue);
+  padding: 12px 16px;
+  background: #edf3fa;
+  margin-bottom: 20px;
+}
+.operation-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.operation-cards article {
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  padding: 20px;
+  min-width: 0;
+}
+.operation-cards article h2 {
+  margin: 8px 0;
+}
+.document-row {
+  border-top: 1px solid var(--admin-line);
+  padding: 16px 0;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+.document-row strong {
+  overflow-wrap: anywhere;
+}
+.document-row small {
+  display: block;
+  color: var(--admin-muted);
+}
+.status-urgent,
+.status-quarantined {
+  color: #a43532;
+  background: #fcf0ef;
+}
+.status-open,
+.status-under_review,
+.status-submitted,
+.status-pending_scan,
+.status-high {
+  color: #815200;
+  background: #fff6df;
+}
+.status-resolved,
+.status-closed,
+.status-available,
+.status-published {
+  color: #21603b;
+  background: #edf6ef;
+}
+.status-internal_only,
+.status-scheduled,
+.status-in_progress {
+  color: #285886;
+  background: #edf3fa;
+}
+@media (max-width: 700px) {
+  .operation-cards {
+    grid-template-columns: 1fr;
+  }
+  .document-row {
+    align-items: start;
+    flex-direction: column;
+  }
+  .operation-timeline li > div {
+    flex-wrap: wrap;
+  }
+}
